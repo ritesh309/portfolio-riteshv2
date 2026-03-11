@@ -16,30 +16,30 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
     const { company, role, period, bullets, tags, size } = experience;
 
     return (
-        <div className="group relative bg-charcoal rounded-2xl p-8 border border-white/5 hover:border-primary/50 transition-all duration-500 tilt-card overflow-hidden h-full">
-            {/* Gradient overlay on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        <div className="group relative glass-panel p-8 border border-white/5 hover:border-primary/50 transition-all duration-500 card-3d-hover overflow-hidden h-full">
+            {/* Ambient inner glow overlay on hover */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-            <div className="relative z-10 h-full flex flex-col justify-between">
+            <div className="relative z-10 h-full flex flex-col justify-between transform-gpu transition-transform duration-500 group-hover:translate-z-10 text-shadow-sm">
                 {/* Header */}
                 <div>
                     <div
                         className={`flex ${size === "large"
                                 ? "flex-col md:flex-row justify-between items-start"
                                 : "justify-between items-start"
-                            } mb-4`}
+                            } mb-5`}
                     >
                         <div>
                             <h3
-                                className={`font-bold text-white mb-1 group-hover:text-primary transition-colors ${size === "large" ? "text-3xl" : "text-2xl"
+                                className={`font-black text-white mb-2 group-hover:text-primary transition-colors tracking-tight ${size === "large" ? "text-3xl" : "text-2xl"
                                     }`}
                             >
                                 {company}
                             </h3>
-                            <p className="text-slate-400 text-sm font-medium">{role}</p>
+                            <p className="text-primary/90 text-sm font-semibold uppercase tracking-wider">{role}</p>
                         </div>
                         <span
-                            className={`mt-2 md:mt-0 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-primary ${size === "large" ? "text-xs" : "text-xs text-slate-500 bg-transparent border-0"
+                            className={`mt-3 md:mt-0 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 font-mono font-medium text-primary shadow-inner ${size === "large" ? "text-xs" : "text-xs text-slate-400 bg-transparent border-0 shadow-none"
                                 }`}
                         >
                             {period}

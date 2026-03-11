@@ -1,8 +1,45 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { personalInfo } from "@/lib/data";
 
 export default function HeroSection() {
+    const heroRef = useRef<HTMLElement>(null);
+    const textRef = useRef<HTMLDivElement>(null);
+
+    // 3D Parallax Mouse Tracking
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => {
+            if (!heroRef.current || !textRef.current) return;
+            
+            const { clientX, clientY } = e;
+            const { innerWidth, innerHeight } = window;
+            
+            // Calculate mouse position relative to center (-1 to 1)
+            const x = (clientX / innerWidth - 0.5) * 2;
+            const y = (clientY / innerHeight - 0.5) * 2;
+            
+            // Apply 3D rotation to the text container
+            textRef.current.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(20px)`;
+        };
+
+        const handleMouseLeave = () => {
+            if (textRef.current) {
+                textRef.current.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0deg)`;
+            }
+        };
+
+        window.addEventListener("mousemove", handleMouseMove);
+        document.addEventListener("mouseleave", handleMouseLeave);
+        
+        return () => {
+            window.removeEventListener("mousemove", handleMouseMove);
+            document.removeEventListener("mouseleave", handleMouseLeave);
+        };
+    }, []);
+
     return (
-        <section className="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <section ref={heroRef} className="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
             {/* Orbiting Rings */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
                 {/* Inner orbit */}
@@ -36,25 +73,41 @@ export default function HeroSection() {
                 </span>
             </div>
 
-            {/* Name Display */}
-            <div className="relative group cursor-default z-20">
-                <div className="absolute -inset-4 bg-primary/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <h1 className="relative text-7xl md:text-9xl lg:text-[11rem] font-black tracking-tighter leading-[0.85] select-none p-4">
-                    <span className="block glass-hero text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-400 rounded-xl px-4 transform hover:scale-105 transition-transform duration-500">
-                        {personalInfo.firstName}
-                    </span>
-                    <span className="block text-outline mt-2 group-hover:text-primary/90 transition-colors duration-500 transform hover:translate-x-4">
-                        {personalInfo.lastName}
+            {/* Name Display with 3D Parallax */}
+            <div 
+                ref={textRef}
+                className="relative z-20 transition-transform duration-200 ease-out"
+                style={{ transformStyle: 'preserve-3d' }}
+            >
+                <div className="absolute -inset-10 bg-primary/10 blur-[80px] rounded-full opacity-50 transition-opacity duration-700 pointer-events-none" />
+                <h1 className="relative text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[1.1] select-none p-4 group">
+                    <span 
+                        className="inline-block glass-hero text-transparent bg-clip-text bg-gradient-to-br from-white via-primary/80 to-slate-400 rounded-3xl px-10 py-6 transform transition-all duration-500 border border-white/20 shadow-[0_0_50px_rgba(212,175,55,0.15)] group-hover:shadow-[0_0_80px_rgba(212,175,55,0.3)] group-hover:scale-105 group-hover:border-primary/50"
+                        style={{ transform: 'translateZ(50px)' }}
+                    >
+                        {personalInfo.name}
                     </span>
                 </h1>
             </div>
 
             {/* Tagline */}
-            <h2 className="mt-8 text-xl md:text-2xl text-slate-400 max-w-2xl font-light tracking-wide z-20">
-                {personalInfo.tagline}{" "}
-                <span className="text-primary font-medium">{personalInfo.title}</span>{" "}
-                {personalInfo.subtitle}
-            </h2>
+            <div className="mt-8 relative z-20 group">
+                <h2 className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto font-light tracking-wide leading-relaxed glass-panel p-6 rounded-2xl border border-white/5 group-hover:border-primary/30 transition-all duration-500 hover:-translate-y-2">
+                    {personalInfo.tagline}{" "}
+                    <span className="text-primary font-bold underline decoration-primary/50 underline-offset-4">{personalInfo.title}</span>{" "}
+                    {personalInfo.subtitle}
+                    <div className="mt-4 flex flex-wrap justify-center gap-3">
+                        <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-primary font-mono hover:bg-primary/20 transition-colors duration-300 cursor-default">
+                            <span className="material-symbols-outlined text-[12px] align-middle mr-1">location_on</span>
+                            {personalInfo.location}
+                        </span>
+                        <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-primary font-mono hover:bg-primary/20 transition-colors duration-300 cursor-default">
+                            <span className="material-symbols-outlined text-[12px] align-middle mr-1">mail</span>
+                            Contact Direct
+                        </span>
+                    </div>
+                </h2>
+            </div>
 
             {/* CTA Buttons */}
             <div className="mt-12 flex flex-col sm:flex-row gap-6 z-20">
